@@ -107,9 +107,11 @@ ${shareLink}`
             {product.category}
           </span>
           <h2 className="modal__name">{product.name}</h2>
-          {/* <p className="modal__price" style={{ color: product.accentColor }}>
-            ₹{product.price.toLocaleString('en-IN')}
-          </p> */}
+          {product.showPrice && (
+            <p className="modal__price" style={{ color: product.accentColor }}>
+              ₹{product.price.toLocaleString('en-IN')}
+            </p>
+          )}
           <p className="modal__desc">{product.description}</p>
 
           {product.variants?.length > 0 && (

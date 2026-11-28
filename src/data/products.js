@@ -43,11 +43,13 @@ const chainNames = {
   'rose-set': 'Rose Necklace & Earrings Set',
   'pink-pearl-blossom-set': 'Pink Pearl Blossom Necklace Set',
 }
+// Prices (₹) shown on the site for these chain items
+const chainPrices = { 'pearl-blossom-set': 450, 'pink-pearl-blossom-set': 400, 'rose-pendant': 275, 'rose-set': 350 }
 const chainFiles = Object.entries(
   import.meta.glob('../assets/Chains/*.{jpg,png,webp}', { eager: true, import: 'default' })
 ).map(([path, image]) => {
   const hit = Object.entries(chainNames).find(([k]) => path.includes(`chain-${k}`))
-  return { image, name: hit ? hit[1] : undefined }
+  return { image, name: hit ? hit[1] : undefined, price: hit ? chainPrices[hit[0]] : undefined }
 })
 const chainImages = chainFiles.map((c) => c.image)
 // Only the new clip-*.png photos are shown (old .jpg files are ignored)
@@ -561,7 +563,7 @@ export const products = [
     variants: multiBangleVariants,
   },
   ...expand('Chains',             chainImages,     350,  'Delicate handmade crochet chain — a unique accessory to dress up any outfit.',          '#FFF8DC', '#FFD93D')
-    .map((p, i) => ({ ...p, name: chainFiles[i].name ?? p.name })),
+    .map((p, i) => chainFiles[i].price ? { ...p, name: chainFiles[i].name ?? p.name, price: chainFiles[i].price, showPrice: true } : { ...p, name: chainFiles[i].name ?? p.name }),
   ...expand('Clips',             clipImages,      200,  'Adorable crochet hair clip to add a handmade charm to any hairstyle.',                '#F5E8FF', '#C77DFF')
     .map((p, i) => ({ ...p, name: clipFiles[i].name ?? p.name })),
   {
