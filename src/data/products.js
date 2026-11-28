@@ -700,3 +700,27 @@ export const categories = [
     'Keychains', 'Pouches', 'Rubber Bands', 'Sweater',
   ].sort((a, b) => a.localeCompare(b)),
 ]
+
+// Keychain prices (₹) shown on the site, by product name
+const keychainPrices = {
+  'Earth Keychains': 199, 'Fruit Turtle Keychains': 249, 'Cricket Keychains': 249, 'Astronaut Keychain': 249,
+  'Unicorn Keychain': 249, 'Rainbow Turtle Keychain': 249, 'BTS Army Keychain': 229, 'Red Striped Ball Keychain': 179,
+  'Tulip Keychain': 179, 'Grumpy Bunny Keychain': 249, 'Bunny Face Keychain': 179, 'Bunny Keychain': 229,
+  'Cherry Keychain': 149, 'Sleepy Cloud Keychain': 179, 'Daisy Keychain': 149, 'Doctor Coat Keychain': 249,
+  'Puppy Keychain': 249, 'Evil Eye Tassel Keychain': 199, 'Evil Eye Keychain': 149, 'Ghost Keychain': 179,
+  'Red Heart Keychains': 149, 'Kirby Keychain': 249, 'Lily of the Valley Keychain': 199, 'Minion Trio Keychains': 599,
+  'No-Face Keychain': 249, 'Rainbow Arch Keychain': 199, 'Rainbow Keychains Set': 349, 'Rainbow Keychain': 179,
+  'Football Keychain': 199, 'Star & Moon Keychains': 299, 'Strawberry Blossom Keychain': 199, 'Strawberry Keychain': 179,
+  'Sunshine Keychain': 179, 'Smiley Sun Keychain': 199, 'Sunflower Keychain': 199, 'Sunflower Kid Keychain': 249,
+  'Tulip Pair Keychain': 299, 'Flower Turtle Keychain': 249, 'Love Turtle Keychain': 249, 'Cherry Pudding Turtle Keychain': 249,
+  'Starfish Turtle Keychain': 249, 'Watermelon Keychains': 179, 'Octopus Keychains': 199, 'Whale Keychains': 229,
+  'Turtle Keychains': 229, 'Yellow and Blue Star Pair': 249, 'Puff Flower Keychains': 179, 'Heart Keychains': 149,
+}
+const keychainPriceNotes = { 'Minion Trio Keychains': 'set of 3', 'Star & Moon Keychains': 'pair' }
+products
+  .filter((p) => p.category === 'Keychains' && keychainPrices[p.name])
+  .forEach((p) => {
+    p.price = keychainPrices[p.name]
+    p.priceNote = keychainPriceNotes[p.name]
+    p.showPrice = true
+  })

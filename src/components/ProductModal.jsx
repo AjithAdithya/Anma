@@ -110,6 +110,7 @@ ${shareLink}`
           {product.showPrice && (
             <p className="modal__price" style={{ color: product.accentColor }}>
               ₹{product.price.toLocaleString('en-IN')}
+              {product.priceNote && <small> ({product.priceNote})</small>}
             </p>
           )}
           <p className="modal__desc">{product.description}</p>

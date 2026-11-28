@@ -31,6 +31,7 @@ export default function ProductCard({ product, onSelect }) {
           {product.showPrice && (
             <span className="product-card__price" style={{ color: accentColor }}>
               ₹{price.toLocaleString('en-IN')}
+              {product.priceNote && <small> ({product.priceNote})</small>}
             </span>
           )}
           <button
