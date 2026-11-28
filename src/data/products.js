@@ -742,3 +742,33 @@ products
     p.price = potPrices[p.name]
     p.showPrice = true
   })
+
+// Flower bouquet prices (₹) shown on the site, by product name
+const bouquetPrices = {
+  'Blue Teddy Heart Bouquet': 1350, 'Bee & Penguin Flower Bouquet': 1250, 'Sunflower Lily Heart Bouquet': 1250,
+  'White Tulip Bouquet': 1350, 'Daisy Rose Tulip Blue Bouquet': 999, 'Pink Lotus Bouquet': 1099,
+  'Sunflower Rose Duo Hand Bouquet': 999, 'Red Rose Duo Bouquet': 499, 'Sunflower Rose Royal Blue Bouquet': 999,
+  'Rose Tulip Daisy Bouquet': 999, 'Rainbow Tulip Rose Bouquet': 1350, 'Purple Tulip & Daisy Bouquet': 1950,
+  'White Lily Bouquet': 799, 'Sunflower & Roses Cream Bouquet': 999, 'Five Red Roses Bouquet': 1250,
+  'Red Roses Black Wrap Bouquet': 850, 'Heart Petal Flower Bouquet': 799, 'Lilac & White Lily Bouquet': 899,
+  'Tulip Mix Burlap Bouquet': 2499, 'Black & White Rose Bouquet': 1299, 'Lilac Tulip & Rose Bouquet': 899,
+  'Five Sunflowers Bouquet': 1250, 'Blue Bloom Bouquet': 799, 'Sunflower Lilac Tulip Bouquet': 1250,
+  'Red Rosebud Bouquet': 1750, 'Daisy Tulip Rose Pink Bouquet': 999, 'Sunflower Purple Wrap Bouquet': 1750,
+  'Sunflower & Daisy Bouquet': 1650, 'Black & White Glow Bouquet': 1450, 'Mini Tulip & Sunflower Bouquet': 499,
+  'Twin Red Hearts Bouquet': 599, 'Sunflower Rose Lilac Ribbon Bouquet': 899, 'Sunflower Pink Wrap Bouquet': 1199,
+  'Mauve Tulip Duo Bouquet': 499, 'Piggy Sunflower Bouquet': 799, 'Red Hearts Bouquet': 2250,
+  'Black & White Heart Bouquet': 699, 'Lily Garden Bouquet': 1499, 'Colourful Daisy Trio Bouquet': 750,
+  'Blue Lily Bouquet': 1950, 'White Daisy Burlap Bouquet': 699, 'Sunflower & Pink Rose Bouquet': 899,
+  'Single White Tulip': 199, 'Orange Rose Duo Bouquet': 499, 'Purple Rose Duo Bouquet': 499,
+  'Nine Daisies Bouquet': 1250, 'Pink & Lilac Tulip Bouquet': 1250, 'White & Lilac Tulip Bouquet': 1199,
+  'Blue & White Hearts Bouquet': 699, 'Sunflower Duo Bouquet': 599, 'Sunflower in Glass Vase': 599,
+  'White Plumeria Bouquet': 699, 'Grand Mixed Flower Bouquet': 3950, 'Sunflower Rose Daisy Bouquet': 3099,
+  'Pink Rose & Sunflower Bouquet': 799, 'Red Rose & White Tulip Bouquet': 899, 'Pink Rose Bouquet': 1199,
+  'Purple Tulip & Sunflower Bouquet': 899,
+}
+products
+  .filter((p) => p.category === 'Flowers & Bouquets' && bouquetPrices[p.name])
+  .forEach((p) => {
+    p.price = bouquetPrices[p.name]
+    p.showPrice = true
+  })
