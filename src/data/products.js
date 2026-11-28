@@ -923,3 +923,16 @@ products
     p.price = magnetPrices[p.name]
     p.showPrice = true
   })
+
+// God doll prices (₹) shown on the site, by product name
+const godPrices = { 'Murugar Doll': 1499, 'Hanuman Doll': 1299, 'Baby Shiva Doll': 1199, 'Baby Krishna Doll': 1299 }
+products
+  .filter((p) => p.category === 'God Dolls' && godPrices[p.name])
+  .forEach((p) => {
+    p.price = godPrices[p.name]
+    p.showPrice = true
+    // the "With Valli" option is two dolls, so it has its own price
+    if (p.name === 'Murugar Doll') {
+      p.variants = p.variants.map((v) => (v.label === 'With Valli' ? { ...v, price: 2499 } : v))
+    }
+  })
