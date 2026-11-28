@@ -911,3 +911,15 @@ products
     p.price = earringPrices[p.name]
     p.showPrice = true
   })
+
+// Fridge magnet prices (₹) shown on the site, by product name
+const magnetPrices = {
+  'Bee Fridge Magnets': 249, 'Daisy & Sunflower Magnet Set': 299, 'Daisy Fridge Magnet': 149,
+  'Murugar Fridge Magnet': 349, 'Heart Fridge Magnet': 129, 'Classic Sunflower Fridge Magnet': 179,
+}
+products
+  .filter((p) => p.category === 'Fridge Magnets' && magnetPrices[p.name])
+  .forEach((p) => {
+    p.price = magnetPrices[p.name]
+    p.showPrice = true
+  })
