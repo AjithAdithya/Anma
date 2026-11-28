@@ -806,3 +806,21 @@ products
     p.price = charmPrices[p.name]
     p.showPrice = true
   })
+
+// Bag prices (₹) shown on the site, by product name
+const bagPrices = { 'Brown Motif Bucket Bag': 1350, 'Daisy Sling Bag': 1099, 'Sunflower Sling Bag': 1099, 'Sling Bag': 750 }
+products
+  .filter((p) => p.category === 'Bags' && bagPrices[p.name])
+  .forEach((p) => {
+    p.price = bagPrices[p.name]
+    p.showPrice = true
+  })
+
+// Bangle prices (₹) shown on the site, by product name
+const banglePrices = { 'Daisy Bangle': 499, 'Sunflower Bangle': 499, 'Multicolour Bangle Set': 499, 'Plain Bangle Set': 275 }
+products
+  .filter((p) => p.category === 'Bangles' && banglePrices[p.name])
+  .forEach((p) => {
+    p.price = banglePrices[p.name]
+    p.showPrice = true
+  })
