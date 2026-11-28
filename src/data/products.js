@@ -854,3 +854,24 @@ products
     p.price = coasterPrices[p.name]
     p.showPrice = true
   })
+
+// Beanie prices (₹) shown on the site, by product name
+const beaniePrices = {
+  'Sky Blue Pom Beanie': 499, 'Cream Ribbed Pom Beanie': 499, 'Grey Braided Pom Beanie': 799,
+  'Lilac Ribbed Pom Beanie': 799, 'Rust Chenille Pom Beanie': 799,
+}
+products
+  .filter((p) => p.category === 'Crochet Beanie' && beaniePrices[p.name])
+  .forEach((p) => {
+    p.price = beaniePrices[p.name]
+    p.showPrice = true
+  })
+
+// Curtain hanging prices (₹) shown on the site, by product name
+const curtainPrices = { 'Daisy Curtain Hanging': 499, 'Sunflower Tie-Back Curtain Hanging': 299, 'Sunflower Curtain Hanging': 699 }
+products
+  .filter((p) => p.category === 'Curtain Hangings' && curtainPrices[p.name])
+  .forEach((p) => {
+    p.price = curtainPrices[p.name]
+    p.showPrice = true
+  })
