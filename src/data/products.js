@@ -875,3 +875,25 @@ products
     p.price = curtainPrices[p.name]
     p.showPrice = true
   })
+
+// Doll prices (₹) shown on the site, by product name
+const dollPrices = {
+  'Marshall Fire Pup Set': 599, 'Teletubbies Set': 1299, 'Minion Pair Set': 599, 'Harry Potter Set': 999,
+  'Deadpool Set': 499, 'Blue Pikachu Set': 799, 'Itachi Set': 999, 'Tom & Jerry Set': 899, 'Parrot': 699,
+  'Penguin with Heart': 299, 'Pucca Doll': 399, 'Tom': 399, 'Batman Doll': 999, 'Bunny Girl Doll': 899,
+  'Teddy Bear': 599, 'Hug Doll': 399, 'Kung Fu Panda': 1299, 'Squirrel': 899, 'Mario': 1999,
+  'Pooh & Hello Kitty Pair': 599, 'Chibi Batman': 999, 'Shinchan Doll': 1299, 'Winnie the Pooh': 399,
+  'Hello Kitty': 349, 'Dora Doll': 1199, 'Blue Teddy Bear': 699, 'Captain America': 999, 'Jerry': 399,
+  'Love Teddy Bear': 399, 'Blue Penguin': 299, 'Flying Ace Snoopy': 799, 'Chhota Bheem': 1299,
+  'Horse in Basket': 1299, 'LEEBit Doll': 899, 'Luffy Doll': 1299, 'Heart Teddy': 349, 'Zoro Doll': 449,
+  'Pilot Doll': 899, 'Sadness Doll': 599, 'Human Keepsake': 1499, 'Gojo Satoru Doll': 1899,
+  'Tall Tom Doll': 1299, 'Joy Doll': 599, 'Noddy': 899, 'Purple Penguin': 299, 'Puppy Plush': 1499,
+  'Choro Doll': 899, 'Squirrel with Acorn': 999, 'Mini Minion': 299, 'Doraemon Straw Hat Doll': 1299,
+  'Doraemon Yellow Hat Doll': 1299,
+}
+products
+  .filter((p) => p.category === 'Dolls' && dollPrices[p.name])
+  .forEach((p) => {
+    p.price = dollPrices[p.name]
+    p.showPrice = true
+  })
