@@ -897,3 +897,17 @@ products
     p.price = dollPrices[p.name]
     p.showPrice = true
   })
+
+// Earring prices (₹) shown on the site, by product name
+const earringPrices = {
+  'Butterfly Earrings': 179, 'Cherry Earrings': 149, 'Daisy Earrings': 149, 'Granny Square Earrings': 199,
+  'Jhumka Earrings': 299, 'Mandala Earrings': 199, 'Red Poppy Earrings': 179, 'Puffy Flower Stud': 129,
+  'Red Rose Earrings': 179, 'Rose Earring': 179, 'Strawberry Earrings': 149, 'Sunflower Earrings': 179,
+  'Heart Earrings': 149, 'Puffy Flower Earring': 149, 'Pearl Earring': 199,
+}
+products
+  .filter((p) => p.category === 'Earrings' && earringPrices[p.name])
+  .forEach((p) => {
+    p.price = earringPrices[p.name]
+    p.showPrice = true
+  })
