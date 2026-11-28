@@ -724,3 +724,21 @@ products
     p.priceNote = keychainPriceNotes[p.name]
     p.showPrice = true
   })
+
+// Flower pot prices (₹) shown on the site, by product name
+const potPrices = {
+  'Tulip Pot Set': 399, 'Daisy Pot Set': 349, 'Puffy Flower Pot Set': 399, 'Smiley Sunflower & Daisy Pot': 399,
+  'Sunflower Brown Pot': 399, 'Red Rose Pot': 349, 'Cactus Pot': 299, 'Twin Heart Flower Pot': 449,
+  'Sunflower Terracotta Pot': 399, 'Egg Friends Pot': 399, 'Red Heart Plant Pot': 399, 'Sunflower Grey Pot': 399,
+  'Pale Sunflower Grey Pot': 399, 'Sunflower Keychain Pots': 299, 'Hanging Sunflower Pot': 449, 'Lily Pot Set': 449,
+  'Red Heart Pot with Blue Ribbon': 399, 'Blue Heart Pot': 399, 'Rose Keychain Pots': 299, 'Mixed Flower Bouquet Pot': 699,
+  'Pastel Daisy Bouquet Pot': 599, 'Mini Daisy Pot Set': 499, 'Triple Tulip Pot': 499, 'White & Purple Tulip Pot': 449,
+  'Tulip Bouquet Pot with Hearts': 699, 'Pink Petal Tulip Pot': 449, 'Radish Pot with Blue Tulip': 399, 'Lotus Pot Set': 449,
+  'Rose Pot': 349, 'Puffy Flower Pot Row': 399,
+}
+products
+  .filter((p) => p.category === 'Flower Pots' && potPrices[p.name])
+  .forEach((p) => {
+    p.price = potPrices[p.name]
+    p.showPrice = true
+  })
