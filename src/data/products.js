@@ -772,3 +772,28 @@ products
     p.price = bouquetPrices[p.name]
     p.showPrice = true
   })
+
+// Airpod case price (₹) shown on the site
+products
+  .filter((p) => p.category === 'Airpod Cases')
+  .forEach((p) => {
+    p.price = 399
+    p.showPrice = true
+  })
+
+// Applique price (₹) shown on the site
+products
+  .filter((p) => p.category === 'Appliques')
+  .forEach((p) => {
+    p.price = 129
+    p.showPrice = true
+  })
+
+// Baby essentials prices (₹) shown on the site, by product name
+const babyPrices = { 'Red Baby Frock': 1499, 'Black Baby Sneakers Pair': 750, 'Black Baby Sneaker': 325 }
+products
+  .filter((p) => p.category === 'Baby Essentials' && babyPrices[p.name])
+  .forEach((p) => {
+    p.price = babyPrices[p.name]
+    p.showPrice = true
+  })
