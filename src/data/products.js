@@ -878,17 +878,17 @@ products
 
 // Doll prices (₹) shown on the site, by product name
 const dollPrices = {
-  'Marshall Fire Pup Set': 599, 'Teletubbies Set': 1299, 'Minion Pair Set': 599, 'Harry Potter Set': 999,
-  'Deadpool Set': 499, 'Blue Pikachu Set': 799, 'Itachi Set': 999, 'Tom & Jerry Set': 899, 'Parrot': 699,
-  'Penguin with Heart': 299, 'Pucca Doll': 399, 'Tom': 399, 'Batman Doll': 999, 'Bunny Girl Doll': 899,
-  'Teddy Bear': 599, 'Hug Doll': 399, 'Kung Fu Panda': 1299, 'Squirrel': 899, 'Mario': 1999,
-  'Pooh & Hello Kitty Pair': 599, 'Chibi Batman': 999, 'Shinchan Doll': 1299, 'Winnie the Pooh': 399,
-  'Hello Kitty': 349, 'Dora Doll': 1199, 'Blue Teddy Bear': 699, 'Captain America': 999, 'Jerry': 399,
-  'Love Teddy Bear': 399, 'Blue Penguin': 299, 'Flying Ace Snoopy': 799, 'Chhota Bheem': 1299,
-  'Horse in Basket': 1299, 'LEEBit Doll': 899, 'Luffy Doll': 1299, 'Heart Teddy': 349, 'Zoro Doll': 449,
-  'Pilot Doll': 899, 'Sadness Doll': 599, 'Human Keepsake': 1499, 'Gojo Satoru Doll': 1899,
-  'Tall Tom Doll': 1299, 'Joy Doll': 599, 'Noddy': 899, 'Purple Penguin': 299, 'Puppy Plush': 1499,
-  'Choro Doll': 899, 'Squirrel with Acorn': 999, 'Mini Minion': 299, 'Doraemon Straw Hat Doll': 1299,
+  'Marshall Fire Pup Set': 599, 'Teletubbies Set': 1999, 'Minion Pair Set': 1299, 'Harry Potter Set': 999,
+  'Deadpool Set': 999, 'Blue Pikachu Set': 899, 'Itachi Set': 1199, 'Tom & Jerry Set': 1299, 'Parrot': 699,
+  'Penguin with Heart': 399, 'Pucca Doll': 699, 'Tom': 699, 'Batman Doll': 999, 'Bunny Girl Doll': 899,
+  'Teddy Bear': 599, 'Hug Doll': 599, 'Kung Fu Panda': 1299, 'Squirrel': 799, 'Mario': 1499,
+  'Pooh & Hello Kitty Pair': 999, 'Chibi Batman': 799, 'Shinchan Doll': 1199, 'Winnie the Pooh': 599,
+  'Hello Kitty': 499, 'Dora Doll': 1199, 'Blue Teddy Bear': 699, 'Captain America': 999, 'Jerry': 499,
+  'Love Teddy Bear': 499, 'Blue Penguin': 399, 'Flying Ace Snoopy': 999, 'Chhota Bheem': 1299,
+  'Horse in Basket': 1199, 'LEEBit Doll': 899, 'Luffy Doll': 1299, 'Heart Teddy': 399, 'Zoro Doll': 1199,
+  'Pilot Doll': 999, 'Sadness Doll': 799, 'Human Keepsake': 1599, 'Gojo Satoru Doll': 1599,
+  'Tall Tom Doll': 1199, 'Joy Doll': 899, 'Noddy': 999, 'Purple Penguin': 399, 'Puppy Plush': 1299,
+  'Choro Doll': 999, 'Squirrel with Acorn': 899, 'Mini Minion': 349, 'Doraemon Straw Hat Doll': 1299,
   'Doraemon Yellow Hat Doll': 1299,
 }
 products
