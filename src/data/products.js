@@ -797,3 +797,12 @@ products
     p.price = babyPrices[p.name]
     p.showPrice = true
   })
+
+// Bag charm prices (₹) shown on the site, by product name
+const charmPrices = { 'Sunflower Bag Charm': 199, 'Blue & Pink Cherry Bag Charm': 179, 'Red Cherry Bag Charm': 179 }
+products
+  .filter((p) => p.category === 'Bag Charms' && charmPrices[p.name])
+  .forEach((p) => {
+    p.price = charmPrices[p.name]
+    p.showPrice = true
+  })
