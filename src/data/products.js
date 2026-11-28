@@ -44,7 +44,7 @@ const chainNames = {
   'pink-pearl-blossom-set': 'Pink Pearl Blossom Necklace Set',
 }
 // Prices (₹) shown on the site for these chain items
-const chainPrices = { 'pearl-blossom-set': 450, 'pink-pearl-blossom-set': 400, 'rose-pendant': 275, 'rose-set': 350 }
+const chainPrices = { 'pearl-blossom-set': 599, 'pink-pearl-blossom-set': 449, 'rose-pendant': 299, 'rose-set': 499 }
 const chainFiles = Object.entries(
   import.meta.glob('../assets/Chains/*.{jpg,png,webp}', { eager: true, import: 'default' })
 ).map(([path, image]) => {
@@ -822,5 +822,35 @@ products
   .filter((p) => p.category === 'Bangles' && banglePrices[p.name])
   .forEach((p) => {
     p.price = banglePrices[p.name]
+    p.showPrice = true
+  })
+
+// Car hanging prices (₹) shown on the site, by product name
+const carPrices = { 'Spiderman Car Hanging': 349, 'Sunflower Pot Car Hanging': 750 }
+products
+  .filter((p) => p.category === 'Car Hangings' && carPrices[p.name])
+  .forEach((p) => {
+    p.price = carPrices[p.name]
+    p.showPrice = true
+  })
+
+// Clip prices (₹) shown on the site, by product name
+const clipPrices = {
+  'Daisy Snap Clips': 199, 'Froggy Snap Clips': 249, 'Kitty Snap Clips': 229, 'Panda Snap Clips': 219,
+  'Rose Snap Clips': 279, 'Daisy Claw Clips': 199,
+}
+products
+  .filter((p) => p.category === 'Clips' && clipPrices[p.name])
+  .forEach((p) => {
+    p.price = clipPrices[p.name]
+    p.showPrice = true
+  })
+
+// Coaster prices (₹) shown on the site, by product name
+const coasterPrices = { 'Fried Egg Coasters': 220, 'Egg & Toast Coaster Set': 329, 'Pink Lotus Coaster': 299 }
+products
+  .filter((p) => p.category === 'Coasters' && coasterPrices[p.name])
+  .forEach((p) => {
+    p.price = coasterPrices[p.name]
     p.showPrice = true
   })
