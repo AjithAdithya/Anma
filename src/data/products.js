@@ -936,3 +936,15 @@ products
       p.variants = p.variants.map((v) => (v.label === 'With Valli' ? { ...v, price: 2499 } : v))
     }
   })
+
+// Gajra price and description: all are 16 inches; the red & white one is dual colour
+products
+  .filter((p) => p.category === 'Gajra')
+  .forEach((p) => {
+    const dualColour = p.image.includes('20250721_112224')
+    p.price = 399
+    p.showPrice = true
+    p.description = dualColour
+      ? 'Handmade crochet dual colour gajra in red and white, 16 inches long.'
+      : 'Handmade crochet gajra, 16 inches long.'
+  })
