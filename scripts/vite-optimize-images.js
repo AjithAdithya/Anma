@@ -2,8 +2,8 @@
 // The originals in src/assets are never modified — only the copies in dist/.
 import sharp from 'sharp'
 
-const MAX_SIZE = 1000   // longest side, in pixels
-const QUALITY = 78      // WebP quality
+const MAX_SIZE = 800    // longest side, in pixels
+const QUALITY = 72      // WebP quality
 const PARALLEL = 6
 
 export default function optimizeImages() {
@@ -39,7 +39,8 @@ export default function optimizeImages() {
         }
         after += output.length
         const oldName = file.fileName
-        const newName = oldName.replace(/\.(png|jpe?g|webp)$/i, '.webp')
+        // the settings are part of the name, so browsers can safely cache these files for a year
+        const newName = oldName.replace(/\.(png|jpe?g|webp)$/i, `.s${MAX_SIZE}q${QUALITY}.webp`)
         delete bundle[oldName]
         this.emitFile({ type: 'asset', fileName: newName, source: output })
         if (newName !== oldName) renamed.push([oldName, newName])

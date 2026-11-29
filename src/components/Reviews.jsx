@@ -1,8 +1,14 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { reviews } from '../data/reviews'
 import '../styles/Reviews.css'
 
+// Only a few cards are shown at first, so phones don't download every review photo up front
+const FIRST_COUNT = 6
+const MORE_COUNT = 9
+
 export default function Reviews() {
+  const [shown, setShown] = useState(FIRST_COUNT)
+
   return (
     <section id="reviews" className="reviews">
       <div className="reviews__header">
@@ -13,7 +19,7 @@ export default function Reviews() {
       </div>
 
       <div className="reviews__grid">
-        {reviews.map((r) => (
+        {reviews.slice(0, shown).map((r) => (
           <article key={r.id} className={`reviews__card${r.layout === 'grid' ? ' reviews__card--grid' : ''}`}>
             {(r.images || (r.image ? [r.image] : [])).length > 0 && (
               <div
@@ -21,7 +27,7 @@ export default function Reviews() {
                 style={r.layout === 'grid' && (r.images || []).length === 5 ? { gridTemplateColumns: 'repeat(5, 1fr)' } : undefined}
               >
                 {(r.images || [r.image]).map((src, i) => (
-                  <img key={i} className="reviews__img" src={src} alt={r.product} loading="lazy" />
+                  <img key={i} className="reviews__img" src={src} alt={r.product} loading="lazy" decoding="async" />
                 ))}
               </div>
             )}
@@ -41,6 +47,14 @@ export default function Reviews() {
           </article>
         ))}
       </div>
+
+      {shown < reviews.length && (
+        <div className="reviews__more">
+          <button type="button" className="reviews__more-btn" onClick={() => setShown((n) => n + MORE_COUNT)}>
+            Show more reviews
+          </button>
+        </div>
+      )}
 
       <p className="reviews__count">
         <strong>{reviews.length}</strong> happy customer reviews 💕
