@@ -702,13 +702,21 @@ export const products = [
       : { name: 'Espresso Keepsake', price: 599 }) })),
 ]
 
+// Garlands
+products.push({
+  id: _id++, name: 'Mallipoo Garland', category: 'Garlands', price: 1299, showPrice: true,
+  description: 'Handmade crochet mallipoo (jasmine) garland with pink flowers and a lotus end, 12 inches on each side.',
+  bgColor: '#FFE8F4', accentColor: '#FF6BA8', imageFit: 'contain',
+  image: Object.values(import.meta.glob('../assets/Garlands/garland-mallipoo.png', { eager: true, import: 'default' }))[0],
+})
+
 // 'All' first, then every section in alphabetical order
 export const categories = [
   'All',
   ...[
     'Airpod Cases', 'Appliques', 'Baby Essentials', 'Bag Charms', 'Bags', 'Bangles', 'Car Hangings', 'Chains',
     'Clips', 'Coasters', 'Crochet Beanie', 'Curtain Hangings', 'Dolls', 'Earrings', 'Flower Pots',
-    'Flowers & Bouquets', 'Fridge Magnets', 'Gajra', 'Glass Holders', 'God Dolls', 'Heart Plushies', 'Keepsakes',
+    'Flowers & Bouquets', 'Fridge Magnets', 'Gajra', 'Garlands', 'Glass Holders', 'God Dolls', 'Heart Plushies', 'Keepsakes',
     'Keychains', 'Pouches', 'Rubber Bands', 'Sweater',
   ].sort((a, b) => a.localeCompare(b)),
 ]

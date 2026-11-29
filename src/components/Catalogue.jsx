@@ -131,6 +131,7 @@ export default function Catalogue() {
             {cat === 'Bag Charms' && '🍒 '}
             {cat === 'Baby Essentials' && '👶 '}
             {cat === 'Keepsakes' && '🎁 '}
+            {cat === 'Garlands' && '🌺 '}
             {cat}
           </button>
         ))}
