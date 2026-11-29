@@ -1,5 +1,7 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { reviews } from '../data/reviews'
+import { fetchCustomerReviews } from '../data/reviewsApi'
+import ReviewForm from './ReviewForm'
 import '../styles/Reviews.css'
 
 // Only a few cards are shown at first, so phones don't download every review photo up front
@@ -8,6 +10,17 @@ const MORE_COUNT = 9
 
 export default function Reviews() {
   const [shown, setShown] = useState(FIRST_COUNT)
+  const [customerReviews, setCustomerReviews] = useState([])
+  const [formOpen, setFormOpen] = useState(false)
+
+  // If the database can't be reached, the built-in reviews still show
+  useEffect(() => {
+    fetchCustomerReviews().then(setCustomerReviews).catch(() => {})
+  }, [])
+
+  // newest customer reviews first, then the built-in ones
+  const allReviews = [...customerReviews, ...reviews]
+  const handleAdded = (review) => setCustomerReviews((list) => [review, ...list.filter((r) => r.id !== review.id)])
 
   return (
     <section id="reviews" className="reviews">
@@ -18,8 +31,15 @@ export default function Reviews() {
         </p>
       </div>
 
+      <div className="reviews__write">
+        <button type="button" className="reviews__more-btn" onClick={() => setFormOpen((v) => !v)} aria-expanded={formOpen}>
+          {formOpen ? 'Close' : '✍️ Write a review'}
+        </button>
+        {formOpen && <ReviewForm onAdded={handleAdded} />}
+      </div>
+
       <div className="reviews__grid">
-        {reviews.slice(0, shown).map((r) => (
+        {allReviews.slice(0, shown).map((r) => (
           <article key={r.id} className={`reviews__card${r.layout === 'grid' ? ' reviews__card--grid' : ''}`}>
             {(r.images || (r.image ? [r.image] : [])).length > 0 && (
               <div
@@ -48,7 +68,7 @@ export default function Reviews() {
         ))}
       </div>
 
-      {shown < reviews.length && (
+      {shown < allReviews.length && (
         <div className="reviews__more">
           <button type="button" className="reviews__more-btn" onClick={() => setShown((n) => n + MORE_COUNT)}>
             Show more reviews
@@ -57,7 +77,7 @@ export default function Reviews() {
       )}
 
       <p className="reviews__count">
-        <strong>{reviews.length}</strong> happy customer reviews 💕
+        <strong>{allReviews.length}</strong> happy customer reviews 💕
       </p>
     </section>
   )
