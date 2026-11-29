@@ -948,3 +948,12 @@ products
       ? 'Handmade crochet dual colour gajra in red and white, 16 inches long.'
       : 'Handmade crochet gajra, 16 inches long.'
   })
+
+// Glass holder prices (₹) shown on the site, by product name
+const glassPrices = { 'Owl Glass Holder': 599 }
+products
+  .filter((p) => p.category === 'Glass Holders' && glassPrices[p.name])
+  .forEach((p) => {
+    p.price = glassPrices[p.name]
+    p.showPrice = true
+  })
