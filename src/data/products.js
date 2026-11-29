@@ -486,7 +486,7 @@ const bandFiles = Object.entries(
 })
 const heartNames = {
   'pink-bubble': 'Pink Heart Plushie', 'cream-popcorn': 'Cream Popcorn Heart Plushie',
-  'polka-bow': 'Magenta Heart Plushie with Polka Bow', 'pastel-pink': 'Pastel Pink Heart Plushie',
+  'polka-bow': 'Magenta Heart Plushie', 'pastel-pink': 'Pastel Pink Heart Plushie',
   'white-pair': 'White Heart Plushie Pair',
 }
 const heartFiles = Object.entries(
@@ -964,3 +964,24 @@ const godDescriptions = {
 products
   .filter((p) => p.category === 'God Dolls' && godDescriptions[p.name])
   .forEach((p) => { p.description = godDescriptions[p.name] })
+
+// Heart plushie descriptions with their heights
+const heartDescriptions = {
+  'Cream Popcorn Heart Plushie': 'Handmade crochet cream popcorn heart plushie, about 7 inches tall.',
+  'Pastel Pink Heart Plushie': 'Handmade crochet pastel pink heart plushie, about 5 inches tall.',
+  'Pink Heart Plushie': 'Handmade crochet pink heart plushie, about 15 inches tall.',
+  'Magenta Heart Plushie': 'Handmade crochet magenta heart plushie, about 15 inches tall. The polka bow in the photo is not for sale.',
+  'White Heart Plushie Pair': 'Handmade crochet white heart plushie set, about 7 inches.',
+}
+products
+  .filter((p) => p.category === 'Heart Plushies' && heartDescriptions[p.name])
+  .forEach((p) => { p.description = heartDescriptions[p.name] })
+
+// Heart plushie prices (₹) shown on the site, by product name
+const heartPrices = { 'Pink Heart Plushie': 1499, 'Magenta Heart Plushie': 1499 }
+products
+  .filter((p) => p.category === 'Heart Plushies' && heartPrices[p.name])
+  .forEach((p) => {
+    p.price = heartPrices[p.name]
+    p.showPrice = true
+  })
