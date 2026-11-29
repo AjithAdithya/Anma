@@ -274,6 +274,7 @@ const potCards = [
 ].filter((c) => c.image || c.variants)
 // Only the new bouquet-NNN.png photos are shown (older bouquet photos are hidden)
 const bouquetNames = {
+  247: 'Piggy Tulip & Puffy Flower Bouquet',
   189: 'Blue Teddy Heart Bouquet', 190: 'Bee & Penguin Flower Bouquet', 191: 'Sunflower Lily Heart Bouquet',
   192: 'White Tulip Bouquet', 193: 'Daisy Rose Tulip Blue Bouquet', 194: 'Pink Lotus Bouquet',
   195: 'Sunflower Rose Duo Hand Bouquet', 196: 'Red Rose Duo Bouquet', 197: 'Sunflower Rose Royal Blue Bouquet',
@@ -751,6 +752,7 @@ products
 
 // Flower bouquet prices (₹) shown on the site, by product name
 const bouquetPrices = {
+  'Piggy Tulip & Puffy Flower Bouquet': 1650,
   'Blue Teddy Heart Bouquet': 1350, 'Bee & Penguin Flower Bouquet': 1250, 'Sunflower Lily Heart Bouquet': 1250,
   'White Tulip Bouquet': 1350, 'Daisy Rose Tulip Blue Bouquet': 999, 'Pink Lotus Bouquet': 1099,
   'Sunflower Rose Duo Hand Bouquet': 999, 'Red Rose Duo Bouquet': 499, 'Sunflower Rose Royal Blue Bouquet': 999,
