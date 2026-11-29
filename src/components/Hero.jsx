@@ -12,6 +12,12 @@ export default function Hero() {
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
+  // Open the review form and take the visitor to it
+  const writeReview = () => {
+    window.dispatchEvent(new Event('anma-write-review'))
+    scrollTo('#reviews')
+  }
+
   const prev = () => setCurrent((c) => (c - 1 + reviews.length) % reviews.length)
   const next = () => setCurrent((c) => (c + 1) % reviews.length)
 
@@ -61,6 +67,9 @@ export default function Hero() {
             </button>
             <button className="hero__btn-secondary" onClick={() => scrollTo('#about')}>
               Our Story ✨
+            </button>
+            <button className="hero__btn-review" onClick={writeReview}>
+              ✍️ Write a Review
             </button>
           </div>
 

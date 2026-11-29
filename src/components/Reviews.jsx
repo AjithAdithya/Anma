@@ -18,6 +18,13 @@ export default function Reviews() {
     fetchCustomerReviews().then(setCustomerReviews).catch(() => {})
   }, [])
 
+  // the "Write a Review" button at the top of the page opens the form
+  useEffect(() => {
+    const open = () => setFormOpen(true)
+    window.addEventListener('anma-write-review', open)
+    return () => window.removeEventListener('anma-write-review', open)
+  }, [])
+
   // newest customer reviews first, then the built-in ones
   const allReviews = [...customerReviews, ...reviews]
   const handleAdded = (review) => setCustomerReviews((list) => [review, ...list.filter((r) => r.id !== review.id)])
@@ -32,7 +39,8 @@ export default function Reviews() {
       </div>
 
       <div className="reviews__write">
-        <button type="button" className="reviews__more-btn" onClick={() => setFormOpen((v) => !v)} aria-expanded={formOpen}>
+        {!formOpen && <p className="reviews__write-prompt">Bought something from us? Tell us what you think!</p>}
+        <button type="button" className="reviews__write-btn" onClick={() => setFormOpen((v) => !v)} aria-expanded={formOpen}>
           {formOpen ? 'Close' : '✍️ Write a review'}
         </button>
         {formOpen && <ReviewForm onAdded={handleAdded} />}

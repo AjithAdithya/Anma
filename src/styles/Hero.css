@@ -460,6 +460,24 @@
   text-align: center;
 }
 
+.hero__btn-review {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: linear-gradient(135deg, var(--coral), var(--lavender));
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 6px 20px rgba(199, 125, 255, 0.4);
+  cursor: pointer;
+}
+
+.hero__cta-group { flex-wrap: wrap; }
+
 /* ===== PHONES: keep the text and the review carousel side by side ===== */
 @media (max-width: 700px) {
   .hero {
@@ -487,6 +505,8 @@
     padding: 0.55rem 0.5rem;
     font-size: 0.78rem;
   }
+
+  .hero__btn-review { width: 100%; padding: 0.55rem 0.5rem; font-size: 0.78rem; }
 
   .hero__stats { gap: 0.6rem 1rem; justify-content: flex-start; }
   .hero__stat-num { font-size: 1.2rem; }
