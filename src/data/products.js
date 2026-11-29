@@ -306,6 +306,7 @@ const gajraImages = Object.values(
   import.meta.glob('../assets/Gajra/*.jpg', { eager: true, import: 'default' })
 )
 const keychainNames = {
+  'car-front': 'Car Keychain', 'car-side': 'Car Keychain Side',
   'strawberry-flower': 'Strawberry Blossom Keychain', 'bunny': 'Bunny Keychain', 'astronaut': 'Astronaut Keychain',
   'astronaut-side': 'Astronaut Keychain (Side View)', 'turtle-orange': 'Orange Turtle Keychain',
   'rainbow-trio': 'Rainbow Keychains Set', 'dog': 'Puppy Keychain', 'sun-orange': 'Sunshine Keychain',
@@ -342,6 +343,8 @@ const keychainAll = Object.entries(
 const keychainImg = (key) => keychainAll.find((k) => k.key === key)?.image
 // Keychains with several photos are grouped into one product with a picker
 const keychainGroups = [
+  { name: 'Car Keychain', variantLabel: 'View', description: 'Handmade crochet car keychain, about 1.5 inches — see the front and side view.',
+    items: [['car-front', 'Front'], ['car-side', 'Side']] },
   { name: 'Astronaut Keychain', variantLabel: 'View', description: 'Handmade crochet astronaut keychain — see the front and side view.',
     items: [['astronaut', 'Front'], ['astronaut-side', 'Side']] },
   { name: 'Earth Keychains', variantLabel: 'View', description: 'Handmade crochet earth keychains — pick your view of the world.',
@@ -705,6 +708,7 @@ export const categories = [
 
 // Keychain prices (₹) shown on the site, by product name
 const keychainPrices = {
+  'Car Keychain': 249,
   'Earth Keychains': 199, 'Fruit Turtle Keychains': 249, 'Cricket Keychains': 249, 'Astronaut Keychain': 249,
   'Unicorn Keychain': 249, 'Rainbow Turtle Keychain': 249, 'BTS Army Keychain': 229, 'Red Striped Ball Keychain': 179,
   'Tulip Keychain': 179, 'Grumpy Bunny Keychain': 249, 'Bunny Face Keychain': 179, 'Bunny Keychain': 229,
