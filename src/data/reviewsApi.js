@@ -19,7 +19,8 @@ async function check(response) {
 }
 
 export async function fetchCustomerReviews() {
-  const query = 'select=id,name,product,rating,text,photo_url&order=created_at.desc&limit=200'
+  // id 1 is the entry used to test the setup, so it is never shown
+  const query = 'select=id,name,product,rating,text,photo_url&id=neq.1&order=created_at.desc&limit=200'
   const response = await check(await fetch(`${URL_BASE}/rest/v1/reviews?${query}`, { headers: { apikey: KEY } }))
   return (await response.json()).map(toCard)
 }
