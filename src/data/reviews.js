@@ -97,7 +97,21 @@ import chhotaBheemImg from '../assets/Dolls/doll-163.png'
 
 import tomJerryImg from '../assets/Dolls/doll-186.png'
 
+import carKeychainImg from '../assets/Keychains/keychain-car-front.png'
+import espressoImg from '../assets/Keepsakes/keepsake-espresso.png'
+import redRosePotImg from '../assets/Flower Pots/pot-102.png'
+
 export const reviews = [
+  {
+    id: 57,
+    name: 'Tushitha Agarwal',
+    product: 'Car Keychain, Espresso Keepsake & Red Rose Pot',
+    rating: 5,
+    text: "Yes, he loveddd the car and the cup!\n\nThanks for arranging in such a short duration.\n\nNext time also if I want crochet,\nI'll ask from you only ❤️💕",
+    image: carKeychainImg,
+    images: [carKeychainImg, espressoImg, redRosePotImg],
+    fit: 'contain',
+  },
   {
     id: 56,
     name: 'MONA',
