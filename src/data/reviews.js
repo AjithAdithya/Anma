@@ -101,7 +101,18 @@ import carKeychainImg from '../assets/Keychains/keychain-car-front.png'
 import espressoImg from '../assets/Keepsakes/keepsake-espresso.png'
 import redRosePotImg from '../assets/Flower Pots/pot-102.png'
 
+import spiderBraceletImg from '../assets/Bracelets/bracelet-spiderman.png'
+
 export const reviews = [
+  {
+    id: 59,
+    name: 'Annanya',
+    product: 'Spider-Man Bracelets',
+    rating: 5,
+    text: "Perfect, I love it <3",
+    image: spiderBraceletImg,
+    fit: 'contain',
+  },
   {
     id: 58,
     name: 'Jai Kumar',

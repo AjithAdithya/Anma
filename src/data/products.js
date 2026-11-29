@@ -1062,3 +1062,27 @@ products
     const key = Object.keys(sweaterDetails).find((k) => p.image.includes(k))
     if (key) Object.assign(p, sweaterDetails[key], { showPrice: true })
   })
+
+// Spider-Man bracelets: set of two ₹499, single ₹249
+products
+  .filter((p) => p.name === 'Spider-Man Bracelets')
+  .forEach((p) => {
+    p.price = 499
+    p.priceNote = 'set of 2'
+    p.showPrice = true
+    p.description = 'Handmade crochet Spider-Man inspired bracelets in black and red. Set of 2 for ₹499, or a single one for ₹249 (black or red).'
+    p.variantLabel = 'Option'
+    p.variants = [
+      { label: 'Set of 2', image: p.image, fit: 'contain', price: 499, priceNote: 'set of 2' },
+      { label: 'Single', image: p.image, fit: 'contain', price: 249, priceNote: 'single' },
+    ]
+  })
+
+// Pearl flower bracelet
+products.push({
+  id: products.reduce((max, p) => Math.max(max, p.id), 0) + 1,
+  name: 'Pearl Flower Bracelet', category: 'Bracelets', price: 249, showPrice: true,
+  description: 'Handmade crochet bracelet with cream flowers and pearl centres.',
+  bgColor: '#FFF8DC', accentColor: '#C98B5E', imageFit: 'contain',
+  image: Object.values(import.meta.glob('../assets/Bracelets/bracelet-pearl-flower.png', { eager: true, import: 'default' }))[0],
+})
