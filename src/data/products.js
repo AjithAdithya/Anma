@@ -990,3 +990,21 @@ products
     p.price = heartPrices[p.name]
     p.showPrice = true
   })
+
+// Pouch prices (₹) and details shown on the site; all pouches are 3 x 3 inches
+const pouchPrices = {
+  'Black Cat Pouch': 249, 'Mickey Pouch': 249, 'Panda Pouch': 249, 'Polar Bear Pouch': 249, 'Pooh Pouch': 249,
+  'Striped Panda Pouch': 249, 'Sunflower Drawstring Pouch': 199, 'Tulip Drawstring Pouch': 199,
+  'Teddy Bear Pouch': 249, 'Bread Pouch': 249,
+}
+products
+  .filter((p) => p.category === 'Pouches')
+  .forEach((p) => {
+    p.description = p.name === 'Bread Pouch'
+      ? 'Handmade crochet bread pouch, 3 x 3 inches — see the front and back.'
+      : `${p.name}, handmade in crochet. Size: 3 x 3 inches.`
+    if (pouchPrices[p.name]) {
+      p.price = pouchPrices[p.name]
+      p.showPrice = true
+    }
+  })
