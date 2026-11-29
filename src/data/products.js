@@ -1008,3 +1008,25 @@ products
       p.showPrice = true
     }
   })
+
+// Rubber band prices (₹) shown on the site, by product name
+const bandPrices = { 'Cherry Bow Rubber Band': 149 }
+products
+  .filter((p) => p.category === 'Rubber Bands' && bandPrices[p.name])
+  .forEach((p) => {
+    p.price = bandPrices[p.name]
+    p.showPrice = true
+  })
+
+// Sweater names, descriptions and prices (₹), matched by photo
+const sweaterDetails = {
+  '20231221_163222': { name: 'Blue & Grey Sweater', price: 999, description: 'Handmade crochet blue and grey sweater, made for a 1 year old.' },
+  'IMG_20240130_143616_699': { name: 'Maroon & Cream Sweater', price: 999, description: 'Handmade crochet maroon and cream sweater, made for a 1 year old.' },
+  'Brown': { name: 'Hoodie Sweater', price: 1299, description: 'Handmade crochet sleeveless hoodie sweater with zip, about 37 inches in height, made for a 9 year old.' },
+}
+products
+  .filter((p) => p.category === 'Sweater')
+  .forEach((p) => {
+    const key = Object.keys(sweaterDetails).find((k) => p.image.includes(k))
+    if (key) Object.assign(p, sweaterDetails[key], { showPrice: true })
+  })
