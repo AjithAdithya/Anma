@@ -103,6 +103,14 @@ import redRosePotImg from '../assets/Flower Pots/pot-102.png'
 
 export const reviews = [
   {
+    id: 58,
+    name: 'Jai Kumar',
+    product: 'Sunflower Brown Pot',
+    rating: 5,
+    text: "Looking perfect💯",
+    image: sunflowerPotImg,
+  },
+  {
     id: 57,
     name: 'Tushitha Agarwal',
     product: 'Car Keychain, Espresso Keepsake & Red Rose Pot',

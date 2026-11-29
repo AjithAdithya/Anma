@@ -710,11 +710,19 @@ products.push({
   image: Object.values(import.meta.glob('../assets/Garlands/garland-mallipoo.png', { eager: true, import: 'default' }))[0],
 })
 
+// Bracelets (price stays hidden until one is given)
+products.push({
+  id: _id++, name: 'Spider-Man Bracelets', category: 'Bracelets', price: 199,
+  description: 'Handmade crochet Spider-Man inspired bracelets in black and red.',
+  bgColor: '#FFE8E8', accentColor: '#FF6B6B', imageFit: 'contain',
+  image: Object.values(import.meta.glob('../assets/Bracelets/bracelet-spiderman.png', { eager: true, import: 'default' }))[0],
+})
+
 // 'All' first, then every section in alphabetical order
 export const categories = [
   'All',
   ...[
-    'Airpod Cases', 'Appliques', 'Baby Essentials', 'Bag Charms', 'Bags', 'Bangles', 'Car Hangings', 'Chains',
+    'Airpod Cases', 'Appliques', 'Baby Essentials', 'Bag Charms', 'Bags', 'Bangles', 'Bracelets', 'Car Hangings', 'Chains',
     'Clips', 'Coasters', 'Crochet Beanie', 'Curtain Hangings', 'Dolls', 'Earrings', 'Flower Pots',
     'Flowers & Bouquets', 'Fridge Magnets', 'Gajra', 'Garlands', 'Glass Holders', 'God Dolls', 'Heart Plushies', 'Keepsakes',
     'Keychains', 'Pouches', 'Rubber Bands', 'Sweater',
