@@ -271,6 +271,7 @@ const potCards = [
       .map(([k, label]) => ({ label, image: oldPotImg(k) })), 'View'),
   { name: 'Rose Pot', image: oldPotImg('20260307_155413') },
   pot(106, 'Puffy Flower Pot Row'),
+  pot(282, 'Purple Lily Pot', 'contain'),
 ].filter((c) => c.image || c.variants)
 // Only the new bouquet-NNN.png photos are shown (older bouquet photos are hidden)
 const bouquetNames = {
@@ -307,6 +308,7 @@ const gajraImages = Object.values(
   import.meta.glob('../assets/Gajra/*.jpg', { eager: true, import: 'default' })
 )
 const keychainNames = {
+  'harry-plain': 'Harry Potter Keychain', 'harry-glasses': 'Harry Potter Keychain Glasses',
   'car-front': 'Car Keychain', 'car-side': 'Car Keychain Side',
   'strawberry-flower': 'Strawberry Blossom Keychain', 'bunny': 'Bunny Keychain', 'astronaut': 'Astronaut Keychain',
   'astronaut-side': 'Astronaut Keychain (Side View)', 'turtle-orange': 'Orange Turtle Keychain',
@@ -344,6 +346,8 @@ const keychainAll = Object.entries(
 const keychainImg = (key) => keychainAll.find((k) => k.key === key)?.image
 // Keychains with several photos are grouped into one product with a picker
 const keychainGroups = [
+  { name: 'Harry Potter Keychain', variantLabel: 'View', description: 'Handmade crochet Harry Potter keychain, about 1 inch tall — see it with and without glasses.',
+    items: [['harry-glasses', 'With Glasses'], ['harry-plain', 'Without Glasses']] },
   { name: 'Car Keychain', variantLabel: 'View', description: 'Handmade crochet car keychain, about 1.5 inches — see the front and side view.',
     items: [['car-front', 'Front'], ['car-side', 'Side']] },
   { name: 'Astronaut Keychain', variantLabel: 'View', description: 'Handmade crochet astronaut keychain — see the front and side view.',
@@ -693,7 +697,9 @@ export const products = [
     .map((p, i) => ({ ...p, name: babyFiles[i].name ?? p.name, imageFit: 'contain' })),
   ...expand('Sweater',            sweaterImages,  1200,  'Handmade crochet sweater crafted with premium yarn. Warm, stylish, and totally unique.','#E8FFE8', '#6BCB77'),
   ...expand('Keepsakes', Object.values(import.meta.glob('../assets/Keepsakes/*.png', { eager: true, import: 'default' })), 500, 'Handmade crochet coffee cup keepsake, 6.5 inches tall, with a note that reads "Words cannot espresso how much you mean to me".', '#FFF8DC', '#FFD93D')
-    .map((p) => ({ ...p, name: 'Espresso Keepsake', price: 599, showPrice: true, imageFit: 'contain' })),
+    .map((p) => ({ ...p, showPrice: true, imageFit: 'contain', ...(p.image.includes('keepsake-coffee-cup')
+      ? { name: 'Coffee Cup Keepsake', price: 549, description: 'Handmade crochet coffee cup keepsake, about 6 inches tall.' }
+      : { name: 'Espresso Keepsake', price: 599 }) })),
 ]
 
 // 'All' first, then every section in alphabetical order
@@ -709,6 +715,7 @@ export const categories = [
 
 // Keychain prices (₹) shown on the site, by product name
 const keychainPrices = {
+  'Harry Potter Keychain': 299,
   'Car Keychain': 249,
   'Earth Keychains': 199, 'Fruit Turtle Keychains': 249, 'Cricket Keychains': 249, 'Astronaut Keychain': 249,
   'Unicorn Keychain': 249, 'Rainbow Turtle Keychain': 249, 'BTS Army Keychain': 229, 'Red Striped Ball Keychain': 179,
@@ -734,6 +741,7 @@ products
 
 // Flower pot prices (₹) shown on the site, by product name
 const potPrices = {
+  'Purple Lily Pot': 1199,
   'Tulip Pot Set': 399, 'Daisy Pot Set': 349, 'Puffy Flower Pot Set': 399, 'Smiley Sunflower & Daisy Pot': 399,
   'Sunflower Brown Pot': 399, 'Red Rose Pot': 349, 'Cactus Pot': 299, 'Twin Heart Flower Pot': 750,
   'Sunflower Terracotta Pot': 399, 'Egg Friends Pot': 1250, 'Red Heart Plant Pot': 399, 'Sunflower Grey Pot': 399,
