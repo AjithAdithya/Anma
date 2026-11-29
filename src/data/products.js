@@ -925,7 +925,7 @@ products
   })
 
 // God doll prices (₹) shown on the site, by product name
-const godPrices = { 'Murugar Set': 1499, 'Hanuman Doll': 1299, 'Baby Shiva Doll': 1199, 'Baby Krishna Doll': 1299 }
+const godPrices = { 'Murugar Set': 1699, 'Hanuman Doll': 1099, 'Baby Shiva Doll': 1199, 'Baby Krishna Doll': 599 }
 products
   .filter((p) => p.category === 'God Dolls' && godPrices[p.name])
   .forEach((p) => {
@@ -946,7 +946,12 @@ products
   })
 
 // Glass holder prices (₹) shown on the site, by product name
-const glassPrices = { 'Owl Glass Holder': 599 }
+const glassPrices = {
+  'Blue & White Glass Holder': 399, 'Daisy Sling Glass Holder': 499, 'Evil Eye Glass Holder': 399,
+  'Kiwi Glass Holder': 399, 'Orange Slice Glass Holder': 399, 'Rainbow Glass Holder': 399,
+  'Red & Blue Glass Holder': 399, 'Strawberry Glass Holder': 399, 'Sunflower Sling Glass Holder': 499,
+  'Owl Glass Holder': 599,
+}
 products
   .filter((p) => p.category === 'Glass Holders' && glassPrices[p.name])
   .forEach((p) => {
