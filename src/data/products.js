@@ -462,7 +462,7 @@ const godNames = {
   'hanuman': 'Hanuman Doll', 'shiva': 'Baby Shiva Doll', 'krishna': 'Baby Krishna Doll',
 }
 const godSingles = Object.entries(godNames).map(([k, name]) => ({ name, image: godImg(k) })).filter((g) => g.image)
-const murugarVariants = [['green-murugar', 'Green'], ['red-murugar-front', 'Red (Front)'], ['red-murugar-back', 'Red (Back)'], ['murugar-pair', 'With Valli']].map(([k, label]) => ({ label, fit: 'contain', image: godImg(k) }))
+const murugarVariants = [['green-murugar', 'Green'], ['red-murugar-front', 'Red (Front)'], ['red-murugar-back', 'Red (Back)'], ['murugar-pair', 'Pair']].map(([k, label]) => ({ label, fit: 'contain', image: godImg(k) }))
 const pouchNames = {
   'mickey': 'Mickey Pouch', 'tulip-drawstring': 'Tulip Drawstring Pouch', 'pooh': 'Pooh Pouch',
   'panda': 'Panda Pouch', 'cat': 'Black Cat Pouch', 'polar-bear': 'Polar Bear Pouch',
@@ -674,7 +674,7 @@ export const products = [
     .map((p, i) => ({ ...p, name: coasterFiles[i].name ?? p.name })),
   ...expand('Curtain Hangings', curtainFiles.map((c) => c.image), 300, 'Handmade crochet curtain hanging — a cheerful tie-back for your curtains.', '#E8FFE8', '#6BCB77')
     .map((p, i) => ({ ...p, name: curtainFiles[i].name ?? p.name })),
-  { id: _id++, name: 'Murugar Doll', category: 'God Dolls', price: 600, description: 'Handmade crochet Murugar doll — pick green, red (front and back) or Murugar with Valli.', bgColor: '#FFF8DC', accentColor: '#FFD93D', image: murugarVariants[0].image, imageFit: 'contain', variants: murugarVariants },
+  { id: _id++, name: 'Murugar Set', category: 'God Dolls', price: 600, description: 'Handmade crochet Murugar set.', bgColor: '#FFF8DC', accentColor: '#FFD93D', image: murugarVariants[0].image, imageFit: 'contain', variants: murugarVariants, variantLabel: 'View' },
   ...godSingles.map((g) => ({ id: _id++, name: g.name, category: 'God Dolls', price: 600, description: 'Handmade crochet god doll — a lovely keepsake for your home.', bgColor: '#FFF8DC', accentColor: '#FFD93D', image: g.image, imageFit: 'contain' })),
   ...expand('Pouches', pouchFiles.map((p) => p.image), 250, 'Handmade crochet pouch — a cute little carry-all for your essentials.', '#F5E8FF', '#C77DFF')
     .map((p, i) => ({ ...p, name: pouchFiles[i].name ?? p.name, imageFit: 'contain' })),
@@ -925,16 +925,12 @@ products
   })
 
 // God doll prices (₹) shown on the site, by product name
-const godPrices = { 'Murugar Doll': 1499, 'Hanuman Doll': 1299, 'Baby Shiva Doll': 1199, 'Baby Krishna Doll': 1299 }
+const godPrices = { 'Murugar Set': 1499, 'Hanuman Doll': 1299, 'Baby Shiva Doll': 1199, 'Baby Krishna Doll': 1299 }
 products
   .filter((p) => p.category === 'God Dolls' && godPrices[p.name])
   .forEach((p) => {
     p.price = godPrices[p.name]
     p.showPrice = true
-    // the "With Valli" option is two dolls, so it has its own price
-    if (p.name === 'Murugar Doll') {
-      p.variants = p.variants.map((v) => (v.label === 'With Valli' ? { ...v, price: 2499 } : v))
-    }
   })
 
 // Gajra price and description: all are 16 inches; the red & white one is dual colour
@@ -957,3 +953,14 @@ products
     p.price = glassPrices[p.name]
     p.showPrice = true
   })
+
+// God doll descriptions with their heights
+const godDescriptions = {
+  'Murugar Set': 'Handmade crochet Murugar set, about 10 inches tall.',
+  'Hanuman Doll': 'Handmade crochet Hanuman doll, about 6 inches tall — a lovely keepsake for your home.',
+  'Baby Shiva Doll': 'Handmade crochet Baby Shiva doll, about 7 inches tall — a lovely keepsake for your home.',
+  'Baby Krishna Doll': 'Handmade crochet Baby Krishna doll, about 3 inches tall — a lovely keepsake for your home.',
+}
+products
+  .filter((p) => p.category === 'God Dolls' && godDescriptions[p.name])
+  .forEach((p) => { p.description = godDescriptions[p.name] })
