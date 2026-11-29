@@ -688,6 +688,8 @@ export const products = [
   ...expand('Baby Essentials', babyFiles.map((b) => b.image), 400, 'Soft handmade crochet baby wear — made with love for little ones.', '#FFE8F4', '#FF6BA8')
     .map((p, i) => ({ ...p, name: babyFiles[i].name ?? p.name, imageFit: 'contain' })),
   ...expand('Sweater',            sweaterImages,  1200,  'Handmade crochet sweater crafted with premium yarn. Warm, stylish, and totally unique.','#E8FFE8', '#6BCB77'),
+  ...expand('Keepsakes', Object.values(import.meta.glob('../assets/Keepsakes/*.png', { eager: true, import: 'default' })), 500, 'Handmade crochet coffee cup keepsake, 6.5 inches tall, with a note that reads "Words cannot espresso how much you mean to me".', '#FFF8DC', '#FFD93D')
+    .map((p) => ({ ...p, name: 'Espresso Keepsake', price: 599, showPrice: true, imageFit: 'contain' })),
 ]
 
 // 'All' first, then every section in alphabetical order
@@ -696,7 +698,7 @@ export const categories = [
   ...[
     'Airpod Cases', 'Appliques', 'Baby Essentials', 'Bag Charms', 'Bags', 'Bangles', 'Car Hangings', 'Chains',
     'Clips', 'Coasters', 'Crochet Beanie', 'Curtain Hangings', 'Dolls', 'Earrings', 'Flower Pots',
-    'Flowers & Bouquets', 'Fridge Magnets', 'Gajra', 'Glass Holders', 'God Dolls', 'Heart Plushies',
+    'Flowers & Bouquets', 'Fridge Magnets', 'Gajra', 'Glass Holders', 'God Dolls', 'Heart Plushies', 'Keepsakes',
     'Keychains', 'Pouches', 'Rubber Bands', 'Sweater',
   ].sort((a, b) => a.localeCompare(b)),
 ]
