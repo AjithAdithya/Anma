@@ -18,10 +18,15 @@ function sortProducts(list, sortBy) {
 const coverOf = (product) => product?.variants?.[0]?.image || product?.image
 
 // One picture tile per section, using the first product photo in that section
+// unless a specific product is chosen here
+const coverProducts = { Clips: 'Kitty Snap Clips' }
 const tiles = categories.map((cat) => ({
   cat,
   label: cat === 'All' ? 'All Products' : cat,
-  image: coverOf(products.find((p) => p.category === (cat === 'All' ? 'Flowers & Bouquets' : cat))),
+  image: coverOf(
+    products.find((p) => p.category === cat && p.name === coverProducts[cat]) ||
+    products.find((p) => p.category === (cat === 'All' ? 'Flowers & Bouquets' : cat))
+  ),
 }))
 
 // The open section is kept in the address (?category=Bags) so Back and shared links work
