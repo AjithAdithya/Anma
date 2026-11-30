@@ -387,3 +387,83 @@
   background: #7b2fbe;
   color: #fff;
 }
+
+/* ===== Category picture tiles ===== */
+.catalogue__tiles {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}
+
+.catalogue__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: center;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.catalogue__tile-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  transition: var(--transition);
+}
+
+/* whole photo, so nothing gets cut off */
+.catalogue__tile-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.catalogue__tile:hover .catalogue__tile-frame {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(255, 107, 107, 0.22);
+}
+
+.catalogue__tile-name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--dark);
+  text-align: center;
+}
+
+.catalogue__back {
+  max-width: 1100px;
+  margin: 0 auto 1.25rem;
+}
+
+.catalogue__back-btn {
+  border: 2px solid var(--coral);
+  background: #fff;
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-weight: 800;
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .catalogue__tiles {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .catalogue__tile-frame { border-radius: 14px; }
+  .catalogue__tile-name { font-size: 0.75rem; }
+}

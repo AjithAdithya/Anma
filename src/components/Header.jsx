@@ -6,7 +6,7 @@ import logo2 from '../assets/logo3.png'
 
 const navLinks = [
   { label: 'Home',      href: '#home',      route: '/'          },
-  { label: 'Catalogue', href: '#catalogue', route: '/'          },
+  { label: 'Products',  href: '#catalogue', route: '/'          },
   { label: 'Workshop',  href: null,         route: '/workshop'  },
   { label: 'Reviews',   href: '#reviews',   route: '/'          },
   { label: 'About',     href: '#about',     route: '/'          },

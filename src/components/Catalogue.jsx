@@ -15,31 +15,66 @@ function sortProducts(list, sortBy) {
   return copy
 }
 
+const coverOf = (product) => product?.variants?.[0]?.image || product?.image
+
+// One picture tile per section, using the first product photo in that section
+const tiles = categories.map((cat) => ({
+  cat,
+  label: cat === 'All' ? 'All Products' : cat,
+  image: coverOf(products.find((p) => p.category === (cat === 'All' ? 'Flowers & Bouquets' : cat))),
+}))
+
+// The open section is kept in the address (?category=Bags) so Back and shared links work
+const categoryFromUrl = () => {
+  const cat = new URLSearchParams(window.location.search).get('category')
+  return categories.includes(cat) ? cat : null
+}
+
+const showSection = () =>
+  setTimeout(() => document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+
 export default function Catalogue() {
-  const [activeCategory, setActiveCategory] = useState('All')
+  const [activeCategory, setActiveCategory] = useState(categoryFromUrl) // null = show the category pictures
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [sortBy, setSortBy] = useState('default')
   const [page, setPage] = useState(1)
   const [subCategory, setSubCategory] = useState('All')
 
-  // Open product from ?item=ID on page load
+  // Follow the address on first load and when the visitor presses Back or Forward
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const itemId = params.get('item')
-    if (itemId) {
-      const found = products.find((p) => p.id === Number(itemId))
-      if (found) setSelectedProduct(found)
+    const syncFromUrl = () => {
+      const itemId = new URLSearchParams(window.location.search).get('item')
+      setSelectedProduct(products.find((p) => p.id === Number(itemId)) || null)
+      setActiveCategory(categoryFromUrl())
+      setSubCategory('All')
     }
+    syncFromUrl()
+    if (categoryFromUrl()) showSection()
+    window.addEventListener('popstate', syncFromUrl)
+    return () => window.removeEventListener('popstate', syncFromUrl)
   }, [])
 
   // Reset to page 1 whenever filter or sort changes
   useEffect(() => { setPage(1) }, [activeCategory, sortBy, subCategory])
 
-  const handleCategoryChange = (cat) => {
+  const openCategory = (cat) => {
+    const url = new URL(window.location)
+    if (cat) url.searchParams.set('category', cat)
+    else url.searchParams.delete('category')
+    url.searchParams.delete('item')
+    window.history.pushState({}, '', url)
     setActiveCategory(cat)
     setSubCategory('All')
-    trackEvent('category_filtered', { category: cat })
+    showSection()
+    if (cat) trackEvent('category_filtered', { category: cat })
   }
+
+  // The category links in the footer open a section too
+  useEffect(() => {
+    const open = (e) => openCategory(e.detail)
+    window.addEventListener('anma-open-category', open)
+    return () => window.removeEventListener('anma-open-category', open)
+  }, [])
 
   const handleSortChange = (sort) => {
     setSortBy(sort)
@@ -88,54 +123,33 @@ export default function Catalogue() {
     <section id="catalogue" className="catalogue">
       {/* Header */}
       <div className="catalogue__header">
-        <h2 className="section-title">Our Catalogue 🧶</h2>
+        <h2 className="section-title">
+          {!activeCategory ? 'Categories 🧶' : activeCategory === 'All' ? 'All Products' : activeCategory}
+        </h2>
         <p className="section-subtitle">
           Every piece is made with patience, passion, and a whole lot of yarn love.
         </p>
       </div>
 
-      {/* Filter buttons */}
-      <div className="catalogue__filters" role="group" aria-label="Filter by category">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            className={`catalogue__filter-btn${activeCategory === cat ? ' active' : ''}`}
-            data-cat={cat}
-            onClick={() => handleCategoryChange(cat)}
-            aria-pressed={activeCategory === cat}
-          >
-            {cat === 'All' && '✨ '}
-            {cat === 'Bags' && '👜 '}
-            {cat === 'Bangles' && '📿 '}
-            {cat === 'Chains' && '⛓️ '}
-            {cat === 'Clips' && '🎀 '}
-            {cat === 'Crochet Beanie' && '🧢 '}
-            {cat === 'Dolls' && '🧸 '}
-            {cat === 'Earrings' && '💎 '}
-            {cat === 'Flower Pots' && '🪴 '}
-            {cat === 'Flowers & Bouquets' && '💐 '}
-            {cat === 'Gajra' && '🌸 '}
-            {cat === 'Keychains' && '🔑 '}
-            {cat === 'Fridge Magnets' && '🧲 '}
-            {cat === 'Sweater' && '🧥 '}
-            {cat === 'Airpod Cases' && '🎧 '}
-            {cat === 'Appliques' && '⭐ '}
-            {cat === 'Glass Holders' && '👓 '}
-            {cat === 'Car Hangings' && '🚗 '}
-            {cat === 'Coasters' && '☕ '}
-            {cat === 'Curtain Hangings' && '🪟 '}
-            {cat === 'God Dolls' && '🙏 '}
-            {cat === 'Pouches' && '👝 '}
-            {cat === 'Rubber Bands' && '🎀 '}
-            {cat === 'Heart Plushies' && '💖 '}
-            {cat === 'Bag Charms' && '🍒 '}
-            {cat === 'Baby Essentials' && '👶 '}
-            {cat === 'Keepsakes' && '🎁 '}
-            {cat === 'Bracelets' && '🕸️ '}
-            {cat === 'Garlands' && '🌺 '}
-            {cat}
-          </button>
-        ))}
+      {!activeCategory ? (
+        <div className="catalogue__tiles">
+          {tiles.map((tile) => (
+            <button key={tile.cat} type="button" className="catalogue__tile" onClick={() => openCategory(tile.cat)}>
+              <span className="catalogue__tile-frame">
+                {tile.image
+                  ? <img src={tile.image} alt="" loading="lazy" decoding="async" />
+                  : <span aria-hidden="true">🧶</span>}
+              </span>
+              <span className="catalogue__tile-name">{tile.label}</span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <>
+      <div className="catalogue__back">
+        <button type="button" className="catalogue__back-btn" onClick={() => openCategory(null)}>
+          ← All categories
+        </button>
       </div>
 
       {/* Dolls subsections */}
@@ -229,6 +243,9 @@ export default function Catalogue() {
             Next →
           </button>
         </div>
+      )}
+
+        </>
       )}
 
       {/* Lightbox modal */}

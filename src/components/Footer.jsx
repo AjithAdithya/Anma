@@ -6,7 +6,7 @@ import logo2 from '../assets/logo3.png'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'Catalogue', href: '#catalogue' },
+  { label: 'Products', href: '#catalogue' },
   { label: 'About Us', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -98,7 +98,12 @@ export default function Footer() {
                 key={cat}
                 className="footer__link"
                 href="#catalogue"
-                onClick={(e) => { e.preventDefault(); scrollTo('#catalogue') }}
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollTo('#catalogue')
+                  // wait a moment in case we are coming from another page
+                  setTimeout(() => window.dispatchEvent(new CustomEvent('anma-open-category', { detail: cat })), 250)
+                }}
               >
                 → {cat}
               </a>
