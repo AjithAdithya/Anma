@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import '../styles/Header.css'
+import { categories } from '../data/products'
 import logo from '../assets/logo.png'
 import logo2 from '../assets/logo3.png'
 
@@ -18,6 +19,56 @@ export default function Header() {
   const [scrolled, setScrolled]   = useState(false)
   const navigate  = useNavigate()
   const location  = useLocation()
+  const [dropOpen, setDropOpen] = useState(false) // the Products drop-down
+  const headerRef = useRef(null)
+
+  // Close the drop-down when clicking elsewhere or pressing Escape
+  useEffect(() => {
+    if (!dropOpen) return
+    const onClick = (e) => { if (!headerRef.current?.contains(e.target)) setDropOpen(false) }
+    const onKey = (e) => { if (e.key === 'Escape') setDropOpen(false) }
+    document.addEventListener('click', onClick)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('click', onClick)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [dropOpen])
+
+  const openCategory = (e, cat) => {
+    e.preventDefault()
+    setDropOpen(false)
+    setMenuOpen(false)
+    const fromElsewhere = location.pathname !== '/'
+    if (fromElsewhere) navigate('/')
+    setTimeout(
+      () => window.dispatchEvent(new CustomEvent('anma-open-category', { detail: cat })),
+      fromElsewhere ? 250 : 0
+    )
+  }
+
+  const categoryLinks = categories.map((cat) => (
+    <a
+      key={cat}
+      className="header__drop-item"
+      href={`/?category=${encodeURIComponent(cat)}`}
+      onClick={(e) => openCategory(e, cat)}
+    >
+      {cat === 'All' ? 'All Products' : cat}
+    </a>
+  ))
+
+  const productsToggle = (key) => (
+    <button
+      key={key}
+      type="button"
+      className="header__nav-link header__drop-toggle"
+      aria-expanded={dropOpen}
+      onClick={() => setDropOpen((v) => !v)}
+    >
+      Products <span aria-hidden="true">{dropOpen ? '▴' : '▾'}</span>
+    </button>
+  )
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -27,6 +78,7 @@ export default function Header() {
 
   const handleNavClick = (e, link) => {
     e.preventDefault()
+    setDropOpen(false)
     setMenuOpen(false)
 
     // Workshop — always navigate to its own route
@@ -60,7 +112,7 @@ export default function Header() {
   }
 
   return (
-    <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
+    <header ref={headerRef} className={`header${scrolled ? ' header--scrolled' : ''}`}>
       <div className="header__inner">
         {/* Logo */}
         <a className="header__logo" href="/" onClick={handleLogoClick}>
@@ -70,7 +122,7 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <nav className="header__nav" aria-label="Main navigation">
-          {navLinks.map((link) => (
+          {navLinks.map((link) => link.label === 'Products' ? productsToggle(link.label) : (
             <a
               key={link.label}
               className={`header__nav-link${location.pathname === link.route && link.route === '/workshop' ? ' active' : ''}`}
@@ -93,7 +145,7 @@ export default function Header() {
         <button
           className="header__hamburger"
           aria-label="Toggle menu"
-          onClick={() => setMenuOpen((v) => !v)}
+          onClick={() => { setDropOpen(false); setMenuOpen((v) => !v) }}
         >
           <span></span>
           <span></span>
@@ -101,9 +153,19 @@ export default function Header() {
         </button>
       </div>
 
+      {/* Products drop-down (desktop): categories side by side */}
+      {dropOpen && !menuOpen && (
+        <div className="header__dropdown">{categoryLinks}</div>
+      )}
+
       {/* Mobile Nav */}
       <nav className={`header__mobile-nav${menuOpen ? ' open' : ''}`} aria-label="Mobile navigation">
-        {navLinks.map((link) => (
+        {navLinks.map((link) => link.label === 'Products' ? (
+          <React.Fragment key={link.label}>
+            {productsToggle('toggle')}
+            {dropOpen && <div className="header__drop-mobile">{categoryLinks}</div>}
+          </React.Fragment>
+        ) : (
           <a
             key={link.label}
             className="header__nav-link"
