@@ -8,6 +8,9 @@ import '../styles/Reviews.css'
 const FIRST_COUNT = 6
 const MORE_COUNT = 9
 
+// Opening this link takes a customer straight to the review form
+const reviewLink = () => `${window.location.origin}/?review`
+
 export default function Reviews() {
   const [shown, setShown] = useState(FIRST_COUNT)
   const [customerReviews, setCustomerReviews] = useState([])
@@ -24,6 +27,27 @@ export default function Reviews() {
     window.addEventListener('anma-write-review', open)
     return () => window.removeEventListener('anma-write-review', open)
   }, [])
+
+  // someone arrived through the shareable link
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has('review')) return
+    setFormOpen(true)
+    // jump straight there, and again once photos above have settled
+    const jump = () => document.getElementById('reviews')?.scrollIntoView({ behavior: 'instant', block: 'start' })
+    const timers = [300, 1200].map((ms) => setTimeout(jump, ms))
+    return () => timers.forEach(clearTimeout)
+  }, [])
+
+  const [copied, setCopied] = useState(false)
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(reviewLink())
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2200)
+    } catch {
+      window.prompt('Copy this link:', reviewLink())
+    }
+  }
 
   // newest customer reviews first, then the built-in ones
   const allReviews = [...customerReviews, ...reviews]
@@ -43,6 +67,19 @@ export default function Reviews() {
         <button type="button" className="reviews__write-btn" onClick={() => setFormOpen((v) => !v)} aria-expanded={formOpen}>
           {formOpen ? 'Close' : '✍️ Write a review'}
         </button>
+        <div className="reviews__share">
+          <button type="button" className="reviews__share-btn" onClick={copyLink}>
+            {copied ? '✅ Link copied!' : '🔗 Copy review link'}
+          </button>
+          <a
+            className="reviews__share-btn"
+            href={`https://wa.me/?text=${encodeURIComponent(`We'd love your feedback! Write a review for ANMA Crochet here: ${reviewLink()}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Share on WhatsApp
+          </a>
+        </div>
         {formOpen && <ReviewForm onAdded={handleAdded} />}
       </div>
 

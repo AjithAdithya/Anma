@@ -251,3 +251,24 @@
   box-shadow: 0 6px 20px rgba(255, 107, 107, 0.35);
   cursor: pointer;
 }
+
+.reviews__share {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.reviews__share-btn {
+  border: 1.5px solid var(--light-gray);
+  background: #fff;
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  cursor: pointer;
+}
