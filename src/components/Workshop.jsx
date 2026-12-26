@@ -85,7 +85,6 @@ export default function Workshop() {
   const [openFaq, setOpenFaq] = useState(null)
   const [activeLevel, setActiveLevel] = useState(null)
 
-  const heroDM  = useDMCountdown()
   const levelDM = useDMCountdown()
   const bookDM  = useDMCountdown()
 
@@ -116,19 +115,8 @@ export default function Workshop() {
             </p>
 
             <div className="workshop__hero-ctas">
-              <div className="workshop__dm-wrap">
-                <DMToast dmCopied={heroDM.dmCopied} />
-                <button
-                  className={`workshop__btn-primary${heroDM.countdown !== null ? ' workshop__btn--counting' : ''}`}
-                  onClick={() => heroDM.trigger(DM_MESSAGES.general)}
-                  disabled={heroDM.countdown !== null}
-                >
-
-                  {heroDM.countdown !== null ? `Opening Instagram in ${heroDM.countdown}…` : 'DM to Reserve Your Slot'}
-                </button>
-              </div>
-              <a className="workshop__btn-secondary" href="#workshop-schedule">
-                📅 Pick a Date →
+              <a className="workshop__btn-primary" href="#workshop-schedule">
+                Book Slot
               </a>
               <a className="workshop__btn-secondary" href="#workshop-levels">
                 View Levels →
@@ -157,6 +145,17 @@ export default function Workshop() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* ── SCHEDULE A CLASS ── */}
+      <div className="workshop__schedule" id="workshop-schedule">
+        <div className="workshop__section-header">
+          <h2 className="section-title">Schedule Your Class 📅</h2>
+          <p className="section-subtitle">
+            Pick a day and a one-hour slot between 10 AM and 5 PM. Weekdays and weekends are both open.
+          </p>
+        </div>
+        <WorkshopBooking />
       </div>
 
       {/* ── WHAT YOU'LL LEARN ── */}
@@ -265,17 +264,6 @@ export default function Workshop() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* ── SCHEDULE A CLASS ── */}
-      <div className="workshop__schedule" id="workshop-schedule">
-        <div className="workshop__section-header">
-          <h2 className="section-title">Schedule Your Class 📅</h2>
-          <p className="section-subtitle">
-            Pick a day and a one-hour slot between 10 AM and 5 PM. Weekdays and weekends are both open.
-          </p>
-        </div>
-        <WorkshopBooking />
       </div>
 
       {/* ── BOOK ── */}
