@@ -251,3 +251,24 @@
 @media (max-width: 768px) {
   .header__dropdown { display: none; }
 }
+
+/* On phones the Products drop-down is one category per line, scrolling up and down */
+@media (max-width: 768px) {
+  .header__drop-mobile {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    max-height: 50vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .header__drop-mobile .header__drop-item {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+  }
+}

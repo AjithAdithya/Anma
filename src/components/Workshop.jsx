@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useDMCountdown } from '../hooks/useDMCountdown'
+import WorkshopBooking from './WorkshopBooking'
 import '../styles/Workshop.css'
 
 const levels = [
@@ -47,7 +48,7 @@ const faqs = [
   },
   {
     q: 'How do I book a slot?',
-    a: 'Slots fill up quickly since we keep batches small for personal attention. DM us on Instagram to reserve your spot.',
+    a: 'Use the "Schedule Your Class" calendar on this page: pick a date and a one-hour slot between 10 AM and 5 PM, then fill in your details. Slots fill up quickly since we keep batches small, so you can also DM us on Instagram.',
   },
 ]
 
@@ -126,6 +127,9 @@ export default function Workshop() {
                   {heroDM.countdown !== null ? `Opening Instagram in ${heroDM.countdown}…` : 'DM to Reserve Your Slot'}
                 </button>
               </div>
+              <a className="workshop__btn-secondary" href="#workshop-schedule">
+                📅 Pick a Date →
+              </a>
               <a className="workshop__btn-secondary" href="#workshop-levels">
                 View Levels →
               </a>
@@ -261,6 +265,17 @@ export default function Workshop() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* ── SCHEDULE A CLASS ── */}
+      <div className="workshop__schedule" id="workshop-schedule">
+        <div className="workshop__section-header">
+          <h2 className="section-title">Schedule Your Class 📅</h2>
+          <p className="section-subtitle">
+            Pick a day and a one-hour slot between 10 AM and 5 PM. Weekdays and weekends are both open.
+          </p>
+        </div>
+        <WorkshopBooking />
       </div>
 
       {/* ── BOOK ── */}

@@ -1,0 +1,260 @@
+/* ===== WORKSHOP BOOKING CALENDAR ===== */
+.workshop__schedule {
+  padding: 4rem 1.5rem;
+  background: linear-gradient(160deg, #fffaf0 0%, #fff0f5 100%);
+}
+
+.booking {
+  max-width: 980px;
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.booking__calendar,
+.booking__side,
+.booking--done {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+}
+
+.booking__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  font-size: 1.05rem;
+  color: var(--dark);
+}
+
+.booking__month button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--light-gray);
+  background: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.booking__month button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.booking__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.booking__weekday {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--gray);
+  padding-bottom: 0.3rem;
+}
+
+.booking__day {
+  aspect-ratio: 1 / 1;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #fff8f0;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.booking__day:hover:not(:disabled) {
+  border-color: var(--coral);
+}
+
+.booking__day.today {
+  border-color: var(--lavender);
+}
+
+.booking__day.selected {
+  background: linear-gradient(135deg, var(--coral), var(--lavender));
+  border-color: transparent;
+  color: #fff;
+}
+
+.booking__day:disabled {
+  background: none;
+  color: #c9c9c9;
+  cursor: default;
+}
+
+.booking__day.full {
+  text-decoration: line-through;
+}
+
+.booking__legend,
+.booking__note,
+.booking__hint {
+  font-size: 0.82rem;
+  color: var(--gray);
+  font-weight: 600;
+  margin-top: 0.9rem;
+}
+
+.booking__hint {
+  font-size: 1rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.booking__title {
+  margin-bottom: 0.9rem;
+  font-size: 1.1rem;
+  color: var(--dark);
+}
+
+.booking__slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.booking__slot {
+  border: 2px solid var(--light-gray);
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.6rem 0.4rem;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--dark);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.booking__slot:hover:not(:disabled) {
+  border-color: var(--coral);
+}
+
+.booking__slot.selected {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--coral), var(--lavender));
+  color: #fff;
+}
+
+.booking__slot:disabled {
+  background: #f4f4f4;
+  color: #aaa;
+  cursor: default;
+}
+
+.booking__slot small {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.booking__form {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.booking__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--dark);
+}
+
+.booking__form input,
+.booking__form select,
+.booking__form textarea {
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px stops phones zooming in on focus */
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--light-gray);
+  border-radius: 12px;
+  width: 100%;
+  background: #fff;
+}
+
+.booking__chosen {
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.booking__trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.booking__error {
+  color: #c0392b;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+}
+
+.booking__btn {
+  display: inline-block;
+  text-align: center;
+  border: none;
+  background: linear-gradient(135deg, var(--coral), var(--lavender));
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.booking__btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.booking__link {
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  font-weight: 800;
+  color: var(--coral);
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 0.75rem;
+}
+
+.booking--done {
+  display: block;
+  grid-template-columns: none;
+  max-width: 520px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.booking--done h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.booking--done p {
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .workshop__schedule { padding: 3rem 1rem; }
+  .booking { grid-template-columns: minmax(0, 1fr); }
+}
